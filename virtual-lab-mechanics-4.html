@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟实验 - 验证机械能守恒 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+    <style>
+        .lab-simulation { background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; padding: 2rem; min-height: 400px; }
+        .lab-scene { position: relative; height: 350px; background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 50%, #90EE90 100%); border-radius: 12px; overflow: hidden; }
+        .pendulum { position: absolute; top: 30px; left: 150px; }
+        .pendulum-line { width: 3px; height: 150px; background: #333; margin: 0 auto; }
+        .pendulum-ball { width: 40px; height: 40px; background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b); border-radius: 50%; margin: -20px auto 0; }
+        .ground { position: absolute; bottom: 0; left: 0; right: 0; height: 50px; background: #228B22; }
+        .energy-display { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; font-size: 0.9rem; }
+        .energy-bar { width: 100px; height: 15px; background: #eee; border-radius: 3px; margin: 5px 0; overflow: hidden; }
+        .energy-fill { height: 100%; transition: width 0.1s; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo"><span class="logo-icon">🛥️</span><span class="logo-text">智教云帆</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab.html">功能介绍</a></li>
+                <li><a href="virtual-lab-input.html" class="active">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar-input.html">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header"><h1>虚拟实验</h1><p>验证机械能守恒定律</p></section>
+        <section class="page-content">
+            <a href="virtual-lab-input.html" class="back-link">← 选择其他实验</a>
+            <div class="tabs">
+                <div class="tab active" onclick="showTab(0)">实验指导</div>
+                <div class="tab" onclick="showTab(1)">虚拟操作</div>
+                <div class="tab" onclick="showTab(2)">数据处理</div>
+            </div>
+
+            <div class="tab-content active" id="tab-0">
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>⚖️ 验证机械能守恒定律</h3>
+                        <div class="result-actions">
+                            <button onclick="alert('已下载！')">📥 下载</button>
+                            <button onclick="showTab(1)">🎮 进入实验</button>
+                        </div>
+                    </div>
+                    <div class="result-content">
+                        <div class="result-section">
+                            <h4>📌 实验目的</h4>
+                            <ul><li>验证物体在重力做功时机械能守恒</li><li>理解机械能守恒定律</li></ul>
+                        </div>
+                        <div class="result-section">
+                            <h4>📌 实验原理</h4>
+                            <div class="preview-card">
+                                <p style="text-align:center;font-family:'Times New Roman',serif;"><strong>Ep₁ + Ek₁ = Ep₂ + Ek₂</strong></p>
+                                <p>在只有重力做功的情况下，物体的机械能保持不变</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-1">
+                <div class="result-container">
+                    <div class="result-header"><h3>🎮 虚拟实验操作</h3></div>
+                    <div class="result-content">
+                        <div class="lab-simulation">
+                            <div class="lab-scene">
+                                <div class="energy-display">
+                                    <div>势能 Ep: <span id="epValue">2.94</span> J</div>
+                                    <div class="energy-bar"><div class="energy-fill" id="epBar" style="width:100%;background:#3498db;"></div></div>
+                                    <div>动能 Ek: <span id="ekValue">0.00</span> J</div>
+                                    <div class="energy-bar"><div class="energy-fill" id="ekBar" style="width:0%;background:#e74c3c;"></div></div>
+                                    <div>总机械能: <span id="totalValue">2.94</span> J</div>
+                                </div>
+                                <div class="pendulum" id="pendulum"><div class="pendulum-line"></div><div class="pendulum-ball"></div></div>
+                                <div class="ground"></div>
+                            </div>
+                        </div>
+                        <div class="controls-panel">
+                            <div class="btn-group"><button class="btn btn-primary" onclick="swing()">▶️ 释放摆球</button><button class="btn btn-secondary" onclick="reset()">🔄 重置</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-2">
+                <div class="result-container">
+                    <div class="result-header"><h3>📊 数据处理</h3></div>
+                    <div class="result-content">
+                        <div class="stats-grid">
+                            <div class="stat-card"><div class="number">2.94J</div><div class="label">初始势能</div></div>
+                            <div class="stat-card"><div class="number">2.94J</div><div class="label">最大动能</div></div>
+                            <div class="stat-card"><div class="number">守恒</div><div class="label">机械能</div></div>
+                        </div>
+                        <div class="result-section">
+                            <h4>✅ 实验结论</h4>
+                            <div class="preview-card" style="background:#d1fae5;">
+                                <p><strong>✓ 机械能守恒定律得到验证！</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><div class="footer-content"><p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p></div></footer>
+    <script>
+        function showTab(index){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.querySelectorAll('.tab')[index].classList.add('active');document.getElementById('tab-'+index).classList.add('active');}
+        function swing(){const p=document.getElementById('pendulum');p.style.transform='rotate(30deg)';p.style.transition='transform 0.5s ease-in-out';setTimeout(()=>{p.style.transform='rotate(-30deg)';},500);setTimeout(()=>{p.style.transform='rotate(0deg)';},1000);}
+        function reset(){document.getElementById('pendulum').style.transform='rotate(0deg)';}
+    </script>
+</body>
+</html>

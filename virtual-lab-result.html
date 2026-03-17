@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟实验 - 实验详情 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+    <style>
+        .lab-simulation {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lab-scene {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(180deg, #2d3436 0%, #636e72 100%);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .track {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: #b2bec3;
+        }
+        
+        .cart {
+            position: absolute;
+            bottom: 58px;
+            left: 30px;
+            width: 80px;
+            height: 40px;
+            background: linear-gradient(135deg, #e17055, #d63031);
+            border-radius: 8px;
+            transition: left 0.5s ease;
+        }
+        
+        .cart::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 10px;
+            right: 10px;
+            height: 8px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        
+        .wheel {
+            position: absolute;
+            bottom: -8px;
+            width: 16px;
+            height: 16px;
+            background: #2d3436;
+            border-radius: 50%;
+        }
+        
+        .wheel:nth-child(1) { left: 8px; }
+        .wheel:nth-child(2) { right: 8px; }
+        
+        .weight {
+            position: absolute;
+            bottom: 58px;
+            left: 120px;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #fdcb6e, #f39c12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+        
+        .pulley {
+            position: absolute;
+            right: 30px;
+            bottom: 80px;
+            width: 30px;
+            height: 30px;
+            border: 4px solid #b2bec3;
+            border-radius: 50%;
+        }
+        
+        .string {
+            position: absolute;
+            bottom: 58px;
+            left: 110px;
+            width: 40px;
+            height: 2px;
+            background: #dfe6e9;
+        }
+        
+        .timer {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 1.5rem;
+        }
+        
+        .controls-panel {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .control-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .control-row label {
+            min-width: 100px;
+            font-weight: 600;
+        }
+        
+        .control-row input[type="range"] {
+            flex: 1;
+        }
+        
+        .control-value {
+            min-width: 60px;
+            text-align: center;
+            background: #e2e8f0;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .data-table-container {
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .data-table th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+        
+        .data-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .result-chart {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        
+        .chart-area {
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 1rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .bar {
+            width: 60px;
+            background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s;
+        }
+        
+        .bar-label {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .formula-box {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .formula-box h4 {
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+        
+        .formula-box p {
+            font-size: 1.3rem;
+            font-family: 'Times New Roman', serif;
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🛥️</span>
+                <span class="logo-text">智教云帆</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab.html">功能介绍</a></li>
+                <li><a href="virtual-lab-input.html" class="active">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar-input.html">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>虚拟实验</h1>
+            <p>验证牛顿第二定律</p>
+        </section>
+
+        <section class="page-content">
+            <a href="virtual-lab-input.html" class="back-link">← 选择其他实验</a>
+
+            <div class="tabs">
+                <div class="tab active" onclick="showTab(0)">实验指导</div>
+                <div class="tab" onclick="showTab(1)">虚拟操作</div>
+                <div class="tab" onclick="showTab(2)">数据处理</div>
+            </div>
+
+            <!-- 标签页0: 实验指导 -->
+            <div class="tab-content active" id="tab-0">
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>🔬 验证牛顿第二定律</h3>
+                        <div class="result-actions">
+                            <button onclick="alert('实验指导书已下载！')">📥 下载实验指导书</button>
+                            <button onclick="showTab(1)">🎮 进入虚拟实验</button>
+                        </div>
+                    </div>
+                    <div class="result-content">
+                        <div class="result-section">
+                            <h4>📌 实验目的 <span class="ai-badge">AI生成</span></h4>
+                            <ul>
+                                <li>探究加速度与力、质量的关系</li>
+                                <li>验证牛顿第二定律：a ∝ F，a ∝ 1/m</li>
+                                <li>学会使用控制变量法进行实验</li>
+                            </ul>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>📌 实验原理</h4>
+                            <div class="preview-card">
+                                <div class="formula-box">
+                                    <h4>牛顿第二定律</h4>
+                                    <p>F = ma</p>
+                                </div>
+                                <p>当质量m一定时，加速度a与力F成正比</p>
+                                <p>当力F一定时，加速度a与质量m成反比</p>
+                                <p>本实验通过改变拉力F和小车质量m，测量对应的加速度，验证上述关系。</p>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>📌 实验器材</h4>
+                            <div class="preview-card">
+                                <p>小车、砝码、打点计时器、纸带、长木板、垫块、细绳、天平、刻度尺</p>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>📌 实验步骤 <span class="ai-badge">AI生成</span></h4>
+                            
+                            <div class="preview-card">
+                                <h5>步骤一：安装装置</h5>
+                                <p>将长木板平放在桌面上，一端垫高适当高度，形成斜面。把小车放在木板上，连接好打点计时器。</p>
+                            </div>
+
+                            <div class="preview-card">
+                                <h5>步骤二：保持质量不变</h5>
+                                <p>（1）在小车上加砝码，保持小车总质量不变</p>
+                                <p>（2）挂不同质量的砝码，改变拉力F</p>
+                                <p>（3）每次实验时，让小车从同一位置释放</p>
+                                <p>（4）打点计时器记录纸带，计算加速度</p>
+                                <p>（5）记录数据，绘制a-F图像</p>
+                            </div>
+
+                            <div class="preview-card">
+                                <h5>步骤三：保持力不变</h5>
+                                <p>（1）保持拉力F不变</p>
+                                <p>（2）在小车上加砝码，改变小车质量</p>
+                                <p>（3）每次实验让小车从同一位置释放</p>
+                                <p>（4）记录纸带，计算加速度</p>
+                                <p>（5）记录数据，绘制a-1/m图像</p>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>📌 注意事项 <span class="ai-badge">AI生成</span></h4>
+                            <ul>
+                                <li>实验前要平衡摩擦力</li>
+                                <li>每次实验时小车从同一位置释放</li>
+                                <li>砝码质量应远小于小车质量</li>
+                                <li>纸带要平行于长木板</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签页1: 虚拟操作 -->
+            <div class="tab-content" id="tab-1">
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>🎮 虚拟实验操作</h3>
+                        <div class="result-actions">
+                            <button onclick="resetExperiment()">🔄 重置实验</button>
+                        </div>
+                    </div>
+                    <div class="result-content">
+                        <div class="lab-simulation">
+                            <div class="lab-scene">
+                                <div class="timer" id="timer">0.00s</div>
+                                <div class="track"></div>
+                                <div class="cart" id="cart">
+                                    <div class="wheel"></div>
+                                    <div class="wheel"></div>
+                                </div>
+                                <div class="string" id="string"></div>
+                                <div class="weight" id="weight">m</div>
+                                <div class="pulley"></div>
+                            </div>
+                        </div>
+
+                        <div class="controls-panel">
+                            <h4 style="margin-bottom:1rem;">🎛️ 实验控制面板</h4>
+                            
+                            <div class="control-row">
+                                <label>小车质量</label>
+                                <input type="range" id="cartMass" min="0.2" max="1.0" step="0.1" value="0.5" onchange="updateMass()">
+                                <span class="control-value" id="massValue">0.5 kg</span>
+                            </div>
+
+                            <div class="control-row">
+                                <label>拉力(砝码)</label>
+                                <input type="range" id="pullForce" min="0.1" max="0.5" step="0.1" value="0.2" onchange="updateForce()">
+                                <span class="control-value" id="forceValue">0.2 N</span>
+                            </div>
+
+                            <div class="btn-group">
+                                <button class="btn btn-primary" onclick="startExperiment()">▶️ 开始实验</button>
+                                <button class="btn btn-secondary" onclick="pauseExperiment()">⏸️ 暂停</button>
+                                <button class="btn btn-secondary" onclick="recordData()">📝 记录数据</button>
+                            </div>
+                        </div>
+
+                        <div class="tips-box" style="margin-top:1.5rem;">
+                            <h3>💡 操作提示</h3>
+                            <ul>
+                                <li>调整小车质量和拉力大小</li>
+                                <li>点击"开始实验"观察小车运动</li>
+                                <li>点击"记录数据"保存实验结果</li>
+                                <li>切换到"数据处理"标签查看分析</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签页2: 数据处理 -->
+            <div class="tab-content" id="tab-2">
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>📊 数据处理与分析</h3>
+                        <div class="result-actions">
+                            <button onclick="alert('报告已生成！')">📥 下载报告</button>
+                        </div>
+                    </div>
+                    <div class="result-content">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="number" id="avgAcceleration">0.40</div>
+                                <div class="label">平均加速度(m/s²)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number" id="accelerationForce">2.00</div>
+                                <div class="label">加速度/拉力</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number" id="dataPoints">3</div>
+                                <div class="label">数据点数</div>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>📋 实验数据记录表</h4>
+                            <div class="data-table-container">
+                                <table class="data-table" id="dataTable">
+                                    <thead>
+                                        <tr>
+                                            <th>序号</th>
+                                            <th>小车质量m(kg)</th>
+                                            <th>拉力F(N)</th>
+                                            <th>加速度a(m/s²)</th>
+                                            <th>F/a</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>0.5</td>
+                                            <td>0.1</td>
+                                            <td>0.20</td>
+                                            <td>0.50</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>0.5</td>
+                                            <td>0.2</td>
+                                            <td>0.40</td>
+                                            <td>0.50</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>0.5</td>
+                                            <td>0.3</td>
+                                            <td>0.60</td>
+                                            <td>0.50</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>📈 加速度-拉力关系图像</h4>
+                            <div class="result-chart">
+                                <div class="chart-area">
+                                    <div style="text-align:center;">
+                                        <div class="bar" style="height:50px;"></div>
+                                        <div class="bar-label">0.1N</div>
+                                    </div>
+                                    <div style="text-align:center;">
+                                        <div class="bar" style="height:100px;"></div>
+                                        <div class="bar-label">0.2N</div>
+                                    </div>
+                                    <div style="text-align:center;">
+                                        <div class="bar" style="height:150px;"></div>
+                                        <div class="bar-label">0.3N</div>
+                                    </div>
+                                    <div style="text-align:center;">
+                                        <div class="bar" style="height:200px;"></div>
+                                        <div class="bar-label">0.4N</div>
+                                    </div>
+                                </div>
+                                <p style="margin-top:1rem; color:#64748b;">图像说明：加速度与拉力成正比，验证了牛顿第二定律</p>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>✅ 实验结论</h4>
+                            <div class="preview-card" style="background: linear-gradient(135deg, #d1fae5, #a7f3d0);">
+                                <h5>实验验证结论：</h5>
+                                <p style="margin-top:0.5rem;">1. 保持小车质量不变时，加速度与拉力成正比 (a ∝ F)</p>
+                                <p>2. 比例系数 F/a ≈ 0.50 kg，接近小车质量</p>
+                                <p>3. 实验误差主要来源于：摩擦力未完全平衡、砝码质量测量误差等</p>
+                                <p style="margin-top:1rem;"><strong>✓ 牛顿第二定律得到验证！</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentTab = 0;
+        let experimentRunning = false;
+        let timerInterval = null;
+        let time = 0;
+
+        function showTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            tabs[index].classList.add('active');
+            document.getElementById('tab-' + index).classList.add('active');
+            currentTab = index;
+        }
+
+        function updateMass() {
+            const mass = document.getElementById('cartMass').value;
+            document.getElementById('massValue').textContent = mass + ' kg';
+            document.getElementById('weight').textContent = mass + 'kg';
+        }
+
+        function updateForce() {
+            const force = document.getElementById('pullForce').value;
+            document.getElementById('forceValue').textContent = force + ' N';
+        }
+
+        function startExperiment() {
+            if (experimentRunning) return;
+            experimentRunning = true;
+            time = 0;
+            
+            const cart = document.getElementById('cart');
+            const force = parseFloat(document.getElementById('pullForce').value);
+            const mass = parseFloat(document.getElementById('cartMass').value);
+            const acceleration = force / mass;
+            
+            let position = 30;
+            const targetPosition = 500;
+            
+            timerInterval = setInterval(() => {
+                time += 0.05;
+                document.getElementById('timer').textContent = time.toFixed(2) + 's';
+                
+                position += acceleration * 5;
+                cart.style.left = position + 'px';
+                
+                if (position >= targetPosition) {
+                    pauseExperiment();
+                }
+            }, 50);
+        }
+
+        function pauseExperiment() {
+            experimentRunning = false;
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function resetExperiment() {
+            pauseExperiment();
+            time = 0;
+            document.getElementById('timer').textContent = '0.00s';
+            document.getElementById('cart').style.left = '30px';
+        }
+
+        function recordData() {
+            const table = document.getElementById('dataTable').getElementsByTagName('tbody')[0];
+            const mass = parseFloat(document.getElementById('cartMass').value);
+            const force = parseFloat(document.getElementById('pullForce').value);
+            const acceleration = force / mass;
+            const ratio = force / acceleration;
+            
+            const row = table.insertRow();
+            row.innerHTML = `
+                <td>${table.rows.length}</td>
+                <td>${mass.toFixed(1)}</td>
+                <td>${force.toFixed(1)}</td>
+                <td>${acceleration.toFixed(2)}</td>
+                <td>${ratio.toFixed(2)}</td>
+            `;
+            
+            document.getElementById('dataPoints').textContent = table.rows.length;
+            
+            let sum = 0;
+            for (let i = 0; i < table.rows.length; i++) {
+                sum += parseFloat(table.rows[i].cells[3].textContent);
+            }
+            document.getElementById('avgAcceleration').textContent = (sum / table.rows.length).toFixed(2);
+            document.getElementById('accelerationForce').textContent = ratio.toFixed(2);
+            
+            alert('数据已记录！');
+        }
+    </script>
+</body>
+</html>

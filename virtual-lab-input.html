@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟实验 - 选择实验 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+    <style>
+        .category-btn { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🛥️</span>
+                <span class="logo-text">智教云帆</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab.html">功能介绍</a></li>
+                <li><a href="virtual-lab-input.html" class="active">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar-input.html">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>虚拟实验</h1>
+            <p>生成实验原理与步骤，虚拟操作更安全</p>
+        </section>
+
+        <section class="page-content">
+            <a href="virtual-lab.html" class="back-link">← 返回功能介绍</a>
+
+            <div class="form-container">
+                <h2>选择实验课题</h2>
+                
+                <div class="form-group">
+                    <label>实验分类</label>
+                    <div class="experiment-categories">
+                        <div class="category-btn active" onclick="showCategory('mechanics')">🔬 力学实验</div>
+                        <div class="category-btn" onclick="showCategory('electricity')">⚡ 电学实验</div>
+                        <div class="category-btn" onclick="showCategory('optics')">🔵 光学实验</div>
+                        <div class="category-btn" onclick="showCategory('thermal')">🌡️ 热学实验</div>
+                    </div>
+                </div>
+
+                <!-- 力学实验 -->
+                <div id="mechanics-list" class="experiment-list">
+                    <label>选择具体实验</label>
+                    <div class="list-card" onclick="location.href='virtual-lab-result.html'">
+                        <h4>探究弹力与弹簧伸长的关系</h4>
+                        <p>验证胡克定律，测定弹簧的劲度系数</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-mechanics-2.html'">
+                        <h4>验证牛顿第二定律</h4>
+                        <p>探究加速度与力、质量的关系</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-mechanics-3.html'">
+                        <h4>探究动能定理</h4>
+                        <p>探究外力做功与物体动能变化的关系</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-mechanics-4.html'">
+                        <h4>验证机械能守恒定律</h4>
+                        <p>验证物体在重力做功时机械能守恒</p>
+                    </div>
+                </div>
+
+                <!-- 电学实验 -->
+                <div id="electricity-list" class="experiment-list" style="display:none;">
+                    <label>选择具体实验</label>
+                    <div class="list-card" onclick="location.href='virtual-lab-electricity-1.html'">
+                        <h4>探究导体电阻与材料的关系</h4>
+                        <p>测定不同材料的电阻率</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-electricity-2.html'">
+                        <h4>测定电源电动势和内阻</h4>
+                        <p>用伏安法测定电源的电动势和内阻</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-electricity-3.html'">
+                        <h4>探究小灯泡伏安特性曲线</h4>
+                        <p>测定小灯泡的电流电压特性</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-electricity-4.html'">
+                        <h4>测定金属丝电阻率</h4>
+                        <p>用伏安法测定金属丝的电阻率</p>
+                    </div>
+                </div>
+
+                <!-- 光学实验 -->
+                <div id="optics-list" class="experiment-list" style="display:none;">
+                    <label>选择具体实验</label>
+                    <div class="list-card" onclick="location.href='virtual-lab-optics-1.html'">
+                        <h4>探究光的折射规律</h4>
+                        <p>验证折射定律，测定折射率</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-optics-2.html'">
+                        <h4>测定玻璃的折射率</h4>
+                        <p>用插针法测定玻璃的折射率</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-optics-3.html'">
+                        <h4>探究光的干涉现象</h4>
+                        <p>观察双缝干涉条纹，测定波长</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-optics-4.html'">
+                        <h4>测定凸透镜焦距</h4>
+                        <p>用多种方法测定凸透镜焦距</p>
+                    </div>
+                </div>
+
+                <!-- 热学实验 -->
+                <div id="thermal-list" class="experiment-list" style="display:none;">
+                    <label>选择具体实验</label>
+                    <div class="list-card" onclick="location.href='virtual-lab-thermal-1.html'">
+                        <h4>探究气体状态方程</h4>
+                        <p>验证理想气体状态方程</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-thermal-2.html'">
+                        <h4>测定物质的比热容</h4>
+                        <p>用混合法测定物质的比热容</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-thermal-3.html'">
+                        <h4>探究热功当量</h4>
+                        <p>测定热功当量</p>
+                    </div>
+                    <div class="list-card" onclick="location.href='virtual-lab-thermal-4.html'">
+                        <h4>观察布朗运动</h4>
+                        <p>观察微粒的布朗运动</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p>
+        </div>
+    </footer>
+
+    <script>
+        function showCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('mechanics-list').style.display = 'none';
+            document.getElementById('electricity-list').style.display = 'none';
+            document.getElementById('optics-list').style.display = 'none';
+            document.getElementById('thermal-list').style.display = 'none';
+            
+            document.getElementById(category + '-list').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

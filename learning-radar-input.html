@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学情雷达 - 上传作业 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🛥️</span>
+                <span class="logo-text">智教云帆</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab-input.html">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar.html">功能介绍</a></li>
+                <li><a href="learning-radar-input.html" class="active">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>学情雷达</h1>
+            <p>AI批改作业并生成错题报告</p>
+        </section>
+
+        <section class="page-content">
+            <a href="learning-radar.html" class="back-link">← 返回功能介绍</a>
+
+            <div class="form-container">
+                <h2>上传作业/试卷</h2>
+                <form id="radarForm">
+                    <div class="form-group">
+                        <label>作业类型</label>
+                        <select required>
+                            <option value="">请选择</option>
+                            <option>课后作业</option>
+                            <option selected>课堂练习</option>
+                            <option>单元测试</option>
+                            <option>期中/期末考试</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>作业内容</label>
+                        <div class="upload-area">
+                            <div class="upload-icon">📁</div>
+                            <p>点击或拖拽文件到此处上传</p>
+                            <p class="upload-hint">支持 JPG、PNG、PDF 格式，单个文件不超过10MB</p>
+                            <input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>班级</label>
+                        <select required>
+                            <option value="">请选择班级</option>
+                            <option>高一(1)班</option>
+                            <option>高一(2)班</option>
+                            <option>高一(3)班</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>作业日期</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>知识点标签（可选）</label>
+                        <input type="text" placeholder="例如：牛顿运动定律">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">开始分析</button>
+                        <a href="learning-radar-result.html" class="btn btn-secondary">直接体验</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tips-box">
+                <h3>💡 批量上传提示</h3>
+                <ul>
+                    <li>支持一次性上传多个学生的作业</li>
+                    <li>系统会自动识别学生姓名和学号</li>
+                    <li>如需分析单张试卷，可直接上传</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('radarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = 'learning-radar-result.html';
+        });
+    </script>
+</body>
+</html>

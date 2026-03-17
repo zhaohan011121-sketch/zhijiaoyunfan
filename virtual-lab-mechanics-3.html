@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟实验 - 探究动能定理 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+    <style>
+        .lab-simulation { background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; padding: 2rem; min-height: 400px; }
+        .lab-scene { position: relative; height: 300px; background: linear-gradient(180deg, #87CEEB 0%, #98D8C8 100%); border-radius: 12px; overflow: hidden; }
+        .ground { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: #8B4513; }
+        .ball { position: absolute; bottom: 60px; left: 30px; width: 40px; height: 40px; background: radial-gradient(circle at 30% 30%, #ff6b6b, #ee5a5a); border-radius: 50%; transition: left 0.3s; }
+        .flag { position: absolute; bottom: 60px; right: 50px; width: 5px; height: 80px; background: #333; }
+        .flag::before { content: ''; position: absolute; top: 0; right: 0; width: 40px; height: 25px; background: #e74c3c; }
+        .data-display { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); padding: 10px 15px; border-radius: 8px; color: #00ff00; font-family: monospace; font-size: 0.9rem; }
+        .track { position: absolute; bottom: 80px; left: 0; right: 0; height: 10px; background: #5D6D7E; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo"><span class="logo-icon">🛥️</span><span class="logo-text">智教云帆</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab.html">功能介绍</a></li>
+                <li><a href="virtual-lab-input.html" class="active">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar-input.html">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header"><h1>虚拟实验</h1><p>探究动能定理</p></section>
+        <section class="page-content">
+            <a href="virtual-lab-input.html" class="back-link">← 选择其他实验</a>
+            <div class="tabs">
+                <div class="tab active" onclick="showTab(0)">实验指导</div>
+                <div class="tab" onclick="showTab(1)">虚拟操作</div>
+                <div class="tab" onclick="showTab(2)">数据处理</div>
+            </div>
+
+            <div class="tab-content active" id="tab-0">
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>🎾 探究动能定理</h3>
+                        <div class="result-actions">
+                            <button onclick="alert('实验指导书已下载！')">📥 下载</button>
+                            <button onclick="showTab(1)">🎮 进入实验</button>
+                        </div>
+                    </div>
+                    <div class="result-content">
+                        <div class="result-section">
+                            <h4>📌 实验目的</h4>
+                            <ul><li>探究外力做功与物体动能变化的关系</li><li>理解动能定理的内容</li></ul>
+                        </div>
+                        <div class="result-section">
+                            <h4>📌 实验原理</h4>
+                            <div class="preview-card">
+                                <p style="text-align:center;font-family:'Times New Roman',serif;font-size:1.2rem;"><strong>W = ΔEk = ½mv₂² - ½mv₁²</strong></p>
+                                <p>合外力对物体所做的功等于物体动能的变化量</p>
+                            </div>
+                        </div>
+                        <div class="result-section">
+                            <h4>📌 实验步骤</h4>
+                            <div class="preview-card"><p>1. 让小球从斜面不同高度滚下，测量水平位移</p></div>
+                            <div class="preview-card"><p>2. 测量小球在不同初速度下的动能</p></div>
+                            <div class="preview-card"><p>3. 比较外力做功与动能变化的关系</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-1">
+                <div class="result-container">
+                    <div class="result-header"><h3>🎮 虚拟实验操作</h3></div>
+                    <div class="result-content">
+                        <div class="lab-simulation"><div class="lab-scene"><div class="data-display">v=0m/s | W=0J | Ek=0J</div><div class="track"></div><div class="ball" id="ball"></div><div class="flag"></div><div class="ground"></div></div></div>
+                        <div class="controls-panel">
+                            <div class="control-row"><label>释放高度</label><input type="range" min="0.2" max="1.0" step="0.1" value="0.5" id="heightRange"><span class="control-value" id="heightValue">0.5m</span></div>
+                            <div class="btn-group"><button class="btn btn-primary" onclick="startBall()">▶️ 释放小球</button><button class="btn btn-secondary" onclick="resetBall()">🔄 重置</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-2">
+                <div class="result-container">
+                    <div class="result-header"><h3>📊 数据处理</h3></div>
+                    <div class="result-content">
+                        <div class="stats-grid">
+                            <div class="stat-card"><div class="number">0.50</div><div class="label">最大位移(m)</div></div>
+                            <div class="stat-card"><div class="number">3.13</div><div class="label">末动能(J)</div></div>
+                            <div class="stat-card"><div class="number">3.13</div><div class="label">重力做功(J)</div></div>
+                        </div>
+                        <div class="result-section">
+                            <h4>✅ 实验结论</h4>
+                            <div class="preview-card" style="background: linear-gradient(135deg, #d1fae5, #a7f3d0);">
+                                <p><strong>✓ 动能定理得到验证！</strong></p>
+                                <p>重力做功等于小球动能的变化</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><div class="footer-content"><p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p></div></footer>
+    <script>
+        function showTab(index){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.querySelectorAll('.tab')[index].classList.add('active');document.getElementById('tab-'+index).classList.add('active');}
+        document.getElementById('heightRange').oninput=function(){document.getElementById('heightValue').textContent=this.value+'m';}
+        function startBall(){const ball=document.getElementById('ball');ball.style.left='400px';ball.style.transition='left 1s ease-out';}
+        function resetBall(){const ball=document.getElementById('ball');ball.style.left='30px';ball.style.transition='none';}
+    </script>
+</body>
+</html>

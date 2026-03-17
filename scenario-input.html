@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情境工坊 - 创建情境 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🛥️</span>
+                <span class="logo-text">智教云帆</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab-input.html">虚拟实验</a></li>
+                <li><a href="scenario-workshop.html">功能介绍</a></li>
+                <li><a href="scenario-input.html" class="active">情境工坊</a></li>
+                <li><a href="learning-radar-input.html">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>情境工坊</h1>
+            <p>创建"一境到底"教学情境</p>
+        </section>
+
+        <section class="page-content">
+            <a href="scenario-workshop.html" class="back-link">← 返回功能介绍</a>
+
+            <div class="form-container">
+                <h2>创建教学情境</h2>
+                <form id="scenarioForm">
+                    <div class="form-group">
+                        <label>物理知识点</label>
+                        <input type="text" placeholder="例如：牛顿第一定律" required>
+                    </div>
+                    <div class="form-group">
+                        <label>情境类型</label>
+                        <select required>
+                            <option value="">请选择情境类型</option>
+                            <option>生活实际情境</option>
+                            <option selected>科学探索情境</option>
+                            <option>技术应用情境</option>
+                            <option>社会热点情境</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>情境背景</label>
+                        <textarea placeholder="描述您希望的情境背景，如：体育运动、交通出行、日常生活等" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>目标受众</label>
+                        <select required>
+                            <option>高一学生</option>
+                            <option>高二学生</option>
+                            <option>高三学生</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>情境时长</label>
+                        <select required>
+                            <option>5分钟导入情境</option>
+                            <option selected>整节课情境</option>
+                            <option>单元整体情境</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>是否需要人物角色</label>
+                        <select required>
+                            <option>是</option>
+                            <option>否</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">生成情境</button>
+                        <a href="scenario-result.html" class="btn btn-secondary">直接体验</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('scenarioForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = 'scenario-result.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟实验 - 探究导体电阻 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+    <style>
+        .circuit-diagram { background: #f8fafc; border-radius: 16px; padding: 2rem; text-align: center; }
+        .circuit-svg { max-width: 500px; margin: 0 auto; }
+        .meter { fill: none; stroke: #333; stroke-width: 2; }
+        .meter-reading { font-family: monospace; font-size: 14px; fill: #e74c3c; }
+        .wire { fill: none; stroke: #2c3e50; stroke-width: 3; }
+        .component { fill: none; stroke: #333; stroke-width: 2; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo"><span class="logo-icon">🛥️</span><span class="logo-text">智教云帆</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab.html">功能介绍</a></li>
+                <li><a href="virtual-lab-input.html" class="active">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar-input.html">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header"><h1>虚拟实验</h1><p>探究导体电阻与材料的关系</p></section>
+        <section class="page-content">
+            <a href="virtual-lab-input.html" class="back-link">← 选择其他实验</a>
+            <div class="tabs">
+                <div class="tab active" onclick="showTab(0)">实验指导</div>
+                <div class="tab" onclick="showTab(1)">虚拟操作</div>
+                <div class="tab" onclick="showTab(2)">数据处理</div>
+            </div>
+
+            <div class="tab-content active" id="tab-0">
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>⚡ 探究导体电阻与材料的关系</h3>
+                        <div class="result-actions">
+                            <button onclick="alert('已下载！')">📥 下载</button>
+                            <button onclick="showTab(1)">🎮 进入实验</button>
+                        </div>
+                    </div>
+                    <div class="result-content">
+                        <div class="result-section">
+                            <h4>📌 实验目的</h4>
+                            <ul><li>探究导体电阻与材料的关系</li><li>测定不同材料的电阻率</li></ul>
+                        </div>
+                        <div class="result-section">
+                            <h4>📌 实验原理</h4>
+                            <div class="preview-card">
+                                <p style="text-align:center;font-family:'Times New Roman',serif;"><strong>R = ρL/S</strong></p>
+                                <p>电阻率ρ是材料本身的性质，与长度L和截面积S无关</p>
+                            </div>
+                        </div>
+                        <div class="result-section">
+                            <h4>📌 实验器材</h4>
+                            <p>电流表、电压表、滑动变阻器、导线、不同材料的金属丝</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-1">
+                <div class="result-container">
+                    <div class="result-header"><h3>🎮 虚拟实验操作</h3></div>
+                    <div class="result-content">
+                        <div class="circuit-diagram">
+                            <svg class="circuit-svg" viewBox="0 0 500 300">
+                                <rect x="50" y="50" width="400" height="200" fill="white" stroke="#ddd" stroke-width="2" rx="10"/>
+                                <text x="250" y="35" text-anchor="middle" font-size="14" fill="#666">伏安法测电阻电路图</text>
+                                <circle cx="100" cy="100" r="25" fill="none" stroke="#333" stroke-width="2"/>
+                                <text x="100" y="105" text-anchor="middle" font-size="12">A</text>
+                                <circle cx="400" cy="100" r="25" fill="none" stroke="#333" stroke-width="2"/>
+                                <text x="400" y="105" text-anchor="middle" font-size="12">V</text>
+                                <rect x="200" y="75" width="100" height="50" fill="none" stroke="#333" stroke-width="2"/>
+                                <text x="250" y="105" text-anchor="middle" font-size="12">R</text>
+                                <line x1="100" y1="125" x2="100" y2="250" class="wire"/>
+                                <line x1="400" y1="125" x2="400" y2="250" class="wire"/>
+                                <line x1="50" y1="175" x2="175" y2="175" class="wire"/>
+                                <line x1="325" y1="175" x2="450" y2="175" class="wire"/>
+                                <line x1="250" y1="250" x2="250" y2="200" class="wire"/>
+                                <polygon points="230,200 270,200 250,180" fill="#333"/>
+                                <rect x="150" y="220" width="80" height="20" fill="none" stroke="#333"/>
+                                <text x="190" y="235" text-anchor="middle" font-size="12">滑动变阻器</text>
+                            </svg>
+                        </div>
+                        <div class="controls-panel">
+                            <div class="control-row"><label>选择材料</label><select id="materialSelect"><option>铜导线</option><option>铁导线</option><option>镍铬合金</option></select></div>
+                            <div class="control-row"><label>长度</label><input type="range" min="10" max="100" value="50" id="lengthRange"><span class="control-value" id="lengthValue">50cm</span></div>
+                            <div class="btn-group"><button class="btn btn-primary" onclick="measure()">📊 测量</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-2">
+                <div class="result-container">
+                    <div class="result-header"><h3>📊 数据处理</h3></div>
+                    <div class="result-content">
+                        <div class="stats-grid">
+                            <div class="stat-card"><div class="number">1.72</div><div class="label">电阻(Ω)</div></div>
+                            <div class="stat-card"><div class="number">1.72×10⁻⁸</div><div class="label">电阻率(Ω·m)</div></div>
+                            <div class="stat-card"><div class="number">铜</div><div class="label">材料</div></div>
+                        </div>
+                        <div class="result-section">
+                            <h4>✅ 实验结论</h4>
+                            <div class="preview-card" style="background:#d1fae5;">
+                                <p><strong>✓ 不同材料的电阻率不同！</strong></p>
+                                <p>铜的电阻率最小，镍铬合金的电阻率最大</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><div class="footer-content"><p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p></div></footer>
+    <script>
+        function showTab(index){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.querySelectorAll('.tab')[index].classList.add('active');document.getElementById('tab-'+index).classList.add('active');}
+        document.getElementById('lengthRange').oninput=function(){document.getElementById('lengthValue').textContent=this.value+'cm';}
+        function measure(){alert('测量完成！电阻值：1.72Ω');}
+    </script>
+</body>
+</html>

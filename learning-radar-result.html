@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学情分析报告 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🛥️</span>
+                <span class="logo-text">智教云帆</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-input.html">习题工厂</a></li>
+                <li><a href="virtual-lab-input.html">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar.html">功能介绍</a></li>
+                <li><a href="learning-radar-input.html" class="active">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>学情雷达</h1>
+            <p>学情分析报告 - 高一(1)班</p>
+        </section>
+
+        <section class="page-content">
+            <a href="learning-radar-input.html" class="back-link">← 继续分析</a>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">45</div>
+                    <div class="label">提交人数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">82.5</div>
+                    <div class="label">班级平均分</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">96</div>
+                    <div class="label">最高分</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">58</div>
+                    <div class="label">最低分</div>
+                </div>
+            </div>
+
+            <div class="result-container">
+                <div class="result-header">
+                    <h3>📊 班级学情分析报告</h3>
+                    <div class="result-actions">
+                        <button>📥 下载报告</button>
+                        <button>📤 发送给家长</button>
+                    </div>
+                </div>
+                <div class="result-content">
+                    <div class="tabs">
+                        <div class="tab active">总体概况</div>
+                        <div class="tab">知识点分析</div>
+                        <div class="tab">错题分析</div>
+                        <div class="tab">教学建议</div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>📈 知识点掌握雷达图</h4>
+                        <div class="chart-placeholder">
+                            <div style="display:flex; justify-content:center; align-items:center; height:300px;">
+                                <div style="text-align:center;">
+                                    <p style="font-size:4rem; margin:0;">📊</p>
+                                    <p style="color:#64748b;">[知识点掌握雷达图]</p>
+                                    <p style="font-size:0.9rem; color:#94a3b8;">牛顿第一定律: 85% | 惯性: 78% | 摩擦力: 72% | 受力分析: 68% | 运动学公式: 75%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>📌 班级共性问题 <span class="ai-badge">AI分析</span></h4>
+                        
+                        <div class="preview-card" style="border-left: 4px solid #ef4444;">
+                            <p><strong style="color:#ef4444;">⚠️ 高频错误1：</strong>受力分析不全面</p>
+                            <p>错误率：35% | 涉及18人</p>
+                            <p>建议：加强受力分析方法的训练，特别是摩擦力方向的判断</p>
+                        </div>
+
+                        <div class="preview-card" style="border-left: 4px solid #f59e0b;">
+                            <p><strong style="color:#f59e0b;">⚠️ 高频错误2：</strong>惯性概念理解模糊</p>
+                            <p>错误率：28% | 涉及14人</p>
+                            <p>建议：通过生活实例强化惯性概念的理解</p>
+                        </div>
+
+                        <div class="preview-card" style="border-left: 4px solid #f59e0b;">
+                            <p><strong style="color:#f59e0b;">⚠️ 高频错误3：</strong>运动学公式选择错误</p>
+                            <p>错误率：22% | 涉及11人</p>
+                            <p>建议：强化公式适用条件的教学</p>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>👥 学生错题详情</h4>
+                        
+                        <div class="preview-card">
+                            <p><strong>张三</strong> - 得分：96分</p>
+                            <p>❌ 错题：受力分析 - 第3题（粗心错误）</p>
+                        </div>
+
+                        <div class="preview-card">
+                            <p><strong>李四</strong> - 得分：58分</p>
+                            <p>❌ 错题：惯性理解 - 第1、2、5题</p>
+                            <p>❌ 错题：受力分析 - 第3、4题</p>
+                            <p style="color:#10b981;">💡 建议：需要加强基础概念学习</p>
+                        </div>
+
+                        <div class="preview-card">
+                            <p><strong>王五</strong> - 得分：72分</p>
+                            <p>❌ 错题：运动学公式 - 第6、7题</p>
+                            <p style="color:#10b981;">💡 建议：强化公式应用训练</p>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>📋 教学建议 <span class="ai-badge">AI生成</span></h4>
+                        
+                        <div class="preview-card">
+                            <h5>1. 下节课重点</h5>
+                            <p>加强受力分析的专项训练，特别是摩擦力的分析</p>
+                        </div>
+
+                        <div class="preview-card">
+                            <h5>2. 分层教学建议</h5>
+                            <p><strong>优等生（85+）：</strong>鼓励挑战综合题，拓展思维</p>
+                            <p><strong>中等生（70-84）：</strong>巩固基础，提高准确率</p>
+                            <p><strong>学困生（<70）：</strong>重点抓基础概念，理解牛顿第一定律</p>
+                        </div>
+
+                        <div class="preview-card">
+                            <h5>3. 个别辅导对象</h5>
+                            <p>建议对李四、赵六、陈八等同学进行个别辅导</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p>
+        </div>
+    </footer>
+</body>
+</html>

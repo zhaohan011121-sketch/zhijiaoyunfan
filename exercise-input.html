@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>习题工厂 - 生成习题 - 智教云帆</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🛥️</span>
+                <span class="logo-text">智教云帆</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="smart-lesson-input.html">智能备课</a></li>
+                <li><a href="exercise-factory.html">功能介绍</a></li>
+                <li><a href="exercise-input.html" class="active">习题工厂</a></li>
+                <li><a href="virtual-lab-input.html">虚拟实验</a></li>
+                <li><a href="scenario-input.html">情境工坊</a></li>
+                <li><a href="learning-radar-input.html">学情雷达</a></li>
+                <li><a href="courseware-input.html">课件工坊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>习题工厂</h1>
+            <p>自动生成分层习题及详细解析</p>
+        </section>
+
+        <section class="page-content">
+            <a href="exercise-factory.html" class="back-link">← 返回功能介绍</a>
+
+            <div class="form-container">
+                <h2>创建习题集</h2>
+                <form id="exerciseForm">
+                    <div class="form-group">
+                        <label>选择知识点</label>
+                        <select required>
+                            <option value="">请选择知识点</option>
+                            <option>牛顿第一定律</option>
+                            <option>牛顿第二定律</option>
+                            <option>牛顿第三定律</option>
+                            <option>运动的合成与分解</option>
+                            <option>曲线运动</option>
+                            <option>万有引力定律</option>
+                            <option>机械能守恒定律</option>
+                            <option>动量守恒定律</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>习题难度层次</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked>
+                                <span>基础题（巩固知识点）</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked>
+                                <span>提高题（理解应用）</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>拓展题（综合挑战）</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>题目数量</label>
+                        <select required>
+                            <option>5道题</option>
+                            <option selected>10道题</option>
+                            <option>15道题</option>
+                            <option>20道题</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>题目题型</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked>
+                                <span>选择题</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked>
+                                <span>填空题</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>计算题</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>实验题</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>是否包含解析</label>
+                        <select required>
+                            <option value="">请选择</option>
+                            <option selected>是，包含详细解析</option>
+                            <option>仅题目</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>特殊要求（可选）</label>
+                        <textarea placeholder="例如：包含典型例题、侧重力学分析等"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">生成习题</button>
+                        <a href="exercise-result.html" class="btn btn-secondary">直接体验</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 智教云帆 - 县域高中物理AI教学辅助平台</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('exerciseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = 'exercise-result.html';
+        });
+    </script>
+</body>
+</html>
